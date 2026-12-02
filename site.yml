@@ -1,13 +1,13 @@
 # Site settings. Anything marked CHANGE_ME must be filled in before launch
 # (python qa.py --launch checks this).
 
-name: "Small Space Notes"          # working name, change once the domain is chosen
+name: "Vicharpost"
 tagline: "Smart storage and decor ideas for small homes"
 language: en
 
-url: "https://vicharpost.github.io"   # TEMPORARY preview address; switch to https://yourdomain.com when the domain is connected
-domain: ""                         # e.g. yourdomain.com  (writes the CNAME file for GitHub Pages)
-base_path: "/home-blog"            # TEMPORARY for the preview address; set to "" once the custom domain is connected
+url: "https://vicharpost.com"      # no trailing slash
+domain: "vicharpost.com"           # writes the CNAME file for GitHub Pages
+base_path: ""                      # empty because the site is served from the custom domain
 contact_email: "CHANGE_ME"
 
 # How the weekly agent behaves:
