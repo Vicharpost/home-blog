@@ -5,9 +5,9 @@ name: "Vicharpost"
 tagline: "Smart storage and decor ideas for small homes"
 language: en
 
-url: "https://vicharpost.com"      # no trailing slash
-domain: "vicharpost.com"           # writes the CNAME file for GitHub Pages
-base_path: ""                      # empty because the site is served from the custom domain
+url: "https://vicharpost.github.io"   # free address for now; switch to the custom domain (https://vicharpost.com) once it is bought and connected
+domain: ""                         # custom domain for the CNAME file; leave empty on the free address
+base_path: "/home-blog"            # needed on the free address; set to "" with a custom domain
 contact_email: "CHANGE_ME"
 
 # How the weekly agent behaves:
