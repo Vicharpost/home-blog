@@ -1,0 +1,46 @@
+# Site settings. Anything marked CHANGE_ME must be filled in before launch
+# (python qa.py --launch checks this).
+
+name: "Small Space Notes"          # working name, change once the domain is chosen
+tagline: "Smart storage and decor ideas for small homes"
+language: en
+
+url: "https://vicharpost.github.io"   # TEMPORARY preview address; switch to https://yourdomain.com when the domain is connected
+domain: ""                         # e.g. yourdomain.com  (writes the CNAME file for GitHub Pages)
+base_path: "/home-blog"            # TEMPORARY for the preview address; set to "" once the custom domain is connected
+contact_email: "CHANGE_ME"
+
+# How the weekly agent behaves:
+#   approve = save new articles in content/drafts/ and wait for the owner to say "publish"
+#   auto    = publish automatically when qa.py passes
+mode: approve
+articles_per_week: 3
+
+# Affiliate settings
+amazon_tag: "CHANGE_ME"            # your Amazon Associates tracking id, e.g. yourid-20
+amazon_domain: "www.amazon.com"
+affiliate_hosts:                   # any link to these hosts gets rel="sponsored nofollow" and must come through amazon:/aff: links
+  - amazon.com
+  - www.amazon.com
+  - amzn.to
+  - wayfair.com
+  - www.wayfair.com
+  - shareasale.com
+  - awin1.com
+  - anrdoezrs.net
+  - jdoqocy.com
+  - tkqlhce.com
+  - dpbolvw.net
+  - kqzyfj.com
+  - sjv.io
+  - pxf.io
+  - 7eer.net
+  - ojrq.net
+
+# Optional integrations (leave blank until you have them)
+integrations:
+  email_form_action: ""            # form URL from your email-list tool
+  lead_magnet: "Get our free small-room organization checklist"
+  adsense_client: ""               # e.g. ca-pub-1234567890123456 (only after AdSense approval)
+  gsc_verification: ""             # Google Search Console verification code
+  pinterest_verification: ""       # Pinterest "claim website" verification code

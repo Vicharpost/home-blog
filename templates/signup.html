@@ -1,0 +1,9 @@
+{% if site.integrations.email_form_action %}
+<section class="signup">
+  <p>{{ site.integrations.lead_magnet }}</p>
+  <form action="{{ site.integrations.email_form_action }}" method="post">
+    <input type="email" name="email" placeholder="Your email" required>
+    <button type="submit">Send it to me</button>
+  </form>
+</section>
+{% endif %}

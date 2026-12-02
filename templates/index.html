@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ site.name }}</h1>
+<p class="meta">{{ site.tagline }}</p>
+{% if posts %}
+<ul class="post-list">
+  {% for p in posts %}
+  <li>
+    <span class="tag">{{ p.category }}</span>
+    <h2><a href="{{ base }}/{{ p.slug }}/">{{ p.title }}</a></h2>
+    <p>{{ p.description }}</p>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>New articles are on the way.</p>
+{% endif %}
+{% include "signup.html" %}
+{% endblock %}

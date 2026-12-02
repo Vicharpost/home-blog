@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% set page_title = post.title %}
+{% set page_description = post.description %}
+{% set is_article = true %}
+{% block head_extra %}
+<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "Article", "headline": post.title, "description": post.description, "datePublished": post.date.isoformat(), "dateModified": (post.updated or post.date).isoformat()} | tojson }}</script>
+{% endblock %}
+{% block content %}
+<article>
+  <span class="tag"><a href="{{ base }}/category/{{ post.category | lower | replace(' ', '-') }}/" style="text-decoration:none">{{ post.category }}</a></span>
+  <h1>{{ post.title }}</h1>
+  <p class="meta">Published {{ post.date.strftime('%B %-d, %Y') }}{% if post.updated %} &middot; Updated {{ post.updated.strftime('%B %-d, %Y') }}{% endif %}</p>
+  {% if post.has_affiliate %}
+  <div class="disclosure" data-disclosure>This article contains affiliate links. If you buy through them we may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases. <a href="{{ base }}/affiliate-disclosure/">Learn more</a>.</div>
+  {% endif %}
+  {{ post.html | safe }}
+</article>
+{% include "signup.html" %}
+{% if related %}
+<section class="related">
+  <h2>More in {{ post.category }}</h2>
+  <ul>{% for r in related %}<li><a href="{{ base }}/{{ r.slug }}/">{{ r.title }}</a></li>{% endfor %}</ul>
+</section>
+{% endif %}
+{% endblock %}

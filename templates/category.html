@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% set page_title = category %}
+{% set page_description = "Articles about " ~ category ~ " from " ~ site.name %}
+{% block content %}
+<h1>{{ category }}</h1>
+<ul class="post-list">
+  {% for p in posts %}
+  <li>
+    <h2><a href="{{ base }}/{{ p.slug }}/">{{ p.title }}</a></h2>
+    <p>{{ p.description }}</p>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

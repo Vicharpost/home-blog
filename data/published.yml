@@ -1,0 +1,10 @@
+# Log of everything the agent has published or drafted. The agent appends one row per article.
+#
+# Example:
+# - slug: small-bedroom-storage-ideas
+#   title: "12 Small Bedroom Storage Ideas That Actually Fit"
+#   date: "2026-12-10"
+#   status: published        # draft | published
+#   keyword: "small bedroom storage ideas"
+#   pins_made: 0
+[]

@@ -1,0 +1,13 @@
+# Research notes for every product the blog recommends.
+# The writer may only state facts that are recorded here with a source.
+#
+# Example:
+# B0XXXXXXXX:
+#   name: "Under-bed storage bins, set of 4"
+#   retailer: amazon
+#   facts:
+#     - "Dimensions listed as 24 x 16 x 6 in (product page)"
+#   source: "https://example.com/where-the-facts-came-from"
+#   checked: "2026-12-10"
+#   used_in: ["small-bedroom-storage-ideas"]
+{}

@@ -1,0 +1,11 @@
+# Network affiliate links (Wayfair, Awin, CJ, Impact, ShareASale ...).
+# In articles write [text](aff:key). The builder swaps in the url below.
+# To fix a dead or changed link, change it here once and every article updates.
+#
+# Example:
+# wayfair-storage-ottoman:
+#   url: "https://www.anrdoezrs.net/click-0000000-00000000?url=..."
+#   program: "Wayfair (CJ)"
+#   added: "2026-12-10"
+#   status: ok            # ok | dead | unverified
+{}

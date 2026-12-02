@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="{{ site.language }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page_title %}{{ page_title }} | {{ site.name }}{% else %}{{ site.name }} - {{ site.tagline }}{% endif %}</title>
+<meta name="description" content="{{ page_description or site.tagline }}">
+{% if canonical %}<link rel="canonical" href="{{ canonical }}">{% endif %}
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="{{ page_title or site.name }}">
+<meta property="og:description" content="{{ page_description or site.tagline }}">
+<meta property="og:type" content="{% if is_article %}article{% else %}website{% endif %}">
+{% if canonical %}<meta property="og:url" content="{{ canonical }}">{% endif %}
+{% if og_image %}<meta property="og:image" content="{{ og_image }}">{% endif %}
+{% if site.integrations.gsc_verification %}<meta name="google-site-verification" content="{{ site.integrations.gsc_verification }}">{% endif %}
+{% if site.integrations.pinterest_verification %}<meta name="p:domain_verify" content="{{ site.integrations.pinterest_verification }}">{% endif %}
+<link rel="stylesheet" href="{{ base }}/style.css">
+{% if site.integrations.adsense_client %}<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.integrations.adsense_client }}" crossorigin="anonymous"></script>{% endif %}
+{% block head_extra %}{% endblock %}
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="{{ base }}/">{{ site.name }}</a>
+    <nav>
+      {% for c in categories %}<a href="{{ base }}/category/{{ c | lower | replace(' ', '-') }}/">{{ c }}</a>{% endfor %}
+      {% for p in nav_pages %}<a href="{{ base }}/{{ p.slug }}/">{{ p.title }}</a>{% endfor %}
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+  {% block content %}{% endblock %}
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; {{ year }} {{ site.name }}. As an Amazon Associate I earn from qualifying purchases. Some links on this site are affiliate links, which means we may earn a commission at no extra cost to you. <a href="{{ base }}/affiliate-disclosure/">Affiliate disclosure</a> &middot; <a href="{{ base }}/privacy/">Privacy</a> &middot; <a href="{{ base }}/contact/">Contact</a></p>
+  </div>
+</footer>
+</body>
+</html>

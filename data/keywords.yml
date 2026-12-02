@@ -1,0 +1,10 @@
+# Topic and keyword queue. The researcher adds rows, the writer takes the highest-priority "todo".
+# status: todo | drafted | published | skip
+#
+# Example:
+# - keyword: "small bedroom storage ideas"
+#   intent: roundup
+#   priority: 1
+#   status: todo
+#   notes: "US search demand: high, competition: medium (fill in from research)"
+[]
