@@ -8,8 +8,8 @@ home storage / decor niche, linked with the owner's affiliate tag. Fully automat
 - Amazon Associates tracking ID: msglobal07-20  | Store: amazon.com (US)
 - Link format (ONLY this, no shorteners, no redirects):
   https://www.amazon.com/dp/<ASIN>?tag=msglobal07-20
-- MODE: approve   (approve = save pins as Metricool DRAFTS and tell the owner;
-                   auto = schedule them for real. Only the owner switches this.)
+- MODE: auto   (owner switched to auto on 2026-12-03: schedule pins for real with draft false.
+                approve = save as Metricool DRAFTS. Only the owner switches this.)
 - Time zone: Asia/Calcutta. Post time: 19:00 IST (about 8:30 am US Eastern) unless getBestTimeToPostByNetwork says otherwise.
 - Cadence: the task runs 4 days a week (Mon, Tue, Thu, Fri) and makes 1 pin per run. Metricool's
   free plan allows only 20 posts per month, so never create more than that per month.
@@ -67,3 +67,9 @@ Rotate boards so no board gets 2 pins in a row.
   AI images labelled. Amazon: no Amazon logos/marks, no third-party seller logos, no
   downloaded or re-hosted Amazon images, always include the Associate disclosure.
 - If a tool fails twice, stop and report. Do not retry endlessly or work around blocks.
+
+## Image source note (2026-12-03)
+- Canva is the image tool for the automatic cloud run. Gemini (gemini.google.com) makes more
+  realistic images, but the built-in browser cannot save downloads or paste into Metricool, and
+  Claude in Chrome is not connected, so Gemini is NOT used in the unattended run.
+- If Canva fails twice, stop and report. Never use Amazon's own product images.
