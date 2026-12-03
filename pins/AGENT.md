@@ -68,8 +68,38 @@ Rotate boards so no board gets 2 pins in a row.
   downloaded or re-hosted Amazon images, always include the Associate disclosure.
 - If a tool fails twice, stop and report. Do not retry endlessly or work around blocks.
 
+## Gemini pipeline (PRIMARY image source, verified working 2026-12-03)
+Runs only on the owner's laptop through Claude in Chrome (Chrome profile admin.msglobal, Gemini
+signed in as "MS Global", Metricool signed in). Owner approved downloading the Gemini image files.
+1. Check `list_connected_browsers`. If no browser is connected, or Gemini/Metricool asks for a login,
+   a captcha or says the image limit is reached, use the Canva pipeline instead (fallback).
+2. Open a NEW Chrome tab (tabs_context_mcp with createIfEmpty, then navigate). Go to
+   https://gemini.google.com/app, click the message box, type the image prompt, press Enter.
+   Prompt template: "Create an image: realistic bright lifestyle photo, vertical 2:3 portrait, of
+   <product type with real color, number of tiers/shelves/pieces, size from the listing> in <small
+   room setting>, soft natural light, clean minimal decor. No text, no logos, no people, no brand
+   names." Wait about 15 s. Use find "Download full size image button" and click it. A toast says
+   "Image downloaded".
+3. Find the new file name: open chrome://downloads in the same tab and read the newest
+   Gemini_Generated_Image_*.png name. NEVER list or open the Downloads folder or any other file.
+4. device_stage_files with ONLY that one file (C:\Users\owner\Downloads\<name>). It lands in
+   /mnt/user-data/uploads/Downloads/<name>. Must be under 3.8 MB, else regenerate once.
+5. Open https://app.metricool.com/planner/calendar?blogId=8533982&userId=6744656 in the tab. Click
+   "Create post" (top right). Click the image icon at the bottom left of the text box, then run this
+   JS once (javascript_tool) so the file picker does not open:
+   `const o=HTMLInputElement.prototype.click;HTMLInputElement.prototype.click=function(){if(this.type==='file'){document.body.appendChild(this);return;}return o.apply(this,arguments)}`
+   Then click "Add image" in the menu. Use find "Click to select or drag your file here" to get the
+   file-input ref, then file_upload (origin https://app.metricool.com, the staged path, that ref).
+   Wait 3 s: the thumbnail shows in the box.
+6. Click the text box, type "Placeholder", open the arrow next to "Schedule", choose "Save as
+   draft", then click "Save as draft". The toast says "Post successfully created".
+7. getScheduledPosts (brand 8533982, a range that includes today) and find the post with text
+   "Placeholder". Its media URL is the hosted image. updateScheduledPost with the full pin: real
+   text, pinterestData (board name, pinTitle, pinLink, isAiGenerated true), mediaAltText, draft
+   false, publicationDate on the next posting day at 19:00 Asia/Calcutta.
+8. Log it in pins/log.csv, commit, push.
+If any browser step fails twice, delete nothing, report what failed, and leave a Metricool draft
+if one exists. Do not touch any other post.
+
 ## Image source note (2026-12-03)
-- Canva is the image tool for the automatic cloud run. Gemini (gemini.google.com) makes more
-  realistic images, but the built-in browser cannot save downloads or paste into Metricool, and
-  Claude in Chrome is not connected, so Gemini is NOT used in the unattended run.
-- If Canva fails twice, stop and report. Never use Amazon's own product images.
+- Fallback is Canva (works from the cloud). Never use Amazon's own product images.
