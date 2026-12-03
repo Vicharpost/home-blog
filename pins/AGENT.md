@@ -11,7 +11,11 @@ home storage / decor niche, linked with the owner's affiliate tag. Fully automat
 - MODE: approve   (approve = save pins as Metricool DRAFTS and tell the owner;
                    auto = schedule them for real. Only the owner switches this.)
 - Time zone: Asia/Calcutta. Post time: 19:00 IST (about 8:30 am US Eastern) unless getBestTimeToPostByNetwork says otherwise.
-- Max 1 new pin per day (5 absolute max). Never post more than 1 pin for the same product within 60 days.
+- Cadence: the task runs 4 days a week (Mon, Tue, Thu, Fri) and makes 1 pin per run. Metricool's
+  free plan allows only 20 posts per month, so never create more than that per month.
+  Never post more than 1 pin for the same product within 60 days.
+- Image match: in the image prompt, copy the product's real color, number of shelves/pieces and
+  size words from the listing text, so the scene looks as close to the real item as possible.
 
 ## Boards (use exact names)
 1. Small Space Storage Ideas  - door, wall, shelf, general storage
@@ -44,7 +48,8 @@ Rotate boards so no board gets 2 pins in a row.
    report it. Never use Amazon's images or any image you did not generate.
 6. Pin text (Metricool createScheduledPost, network pinterest):
    - pinTitle: <= 100 chars, plain words matching the image headline + product type.
-   - text: 2 short factual sentences, then "Image is an AI-generated illustration.", then
+   - text: 2 short factual sentences, then "Image is an AI-generated illustration for
+     inspiration; the product's color and look may differ, so check the product page.", then
      "Affiliate link: As an Amazon Associate I earn from qualifying purchases." then 3-4
      hashtags. Description must match what the link page sells.
    - pinLink: the direct affiliate link above. shortener false. pinNewFormat false.
