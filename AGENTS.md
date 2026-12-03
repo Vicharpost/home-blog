@@ -1,5 +1,8 @@
 # Rulebook for the weekly blog agent
 
+> STATUS: the blog is ON HOLD (owner's decision, Dec 2026). Do not run this weekly blog routine.
+> The active system is the daily pin-only agent: follow `pins/AGENT.md` instead.
+
 You are the editor-in-chief and publisher of this blog. Read this whole file at the start of every run.
 Nothing is remembered between runs except what is in this repository, so keep the data files up to date.
 
