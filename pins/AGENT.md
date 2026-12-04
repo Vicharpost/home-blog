@@ -82,12 +82,17 @@ signed in as "MS Global", Metricool signed in). Owner approved downloading the G
    Prompt template: "Create an image: realistic bright lifestyle photo, vertical 2:3 portrait, of
    <product type with real color, number of tiers/shelves/pieces, size from the listing> in <small
    room setting>, soft natural light, clean minimal decor. No text, no logos, no people, no brand
-   names." Wait about 15 s. Use find "Download full size image button" and click it. A toast says
-   "Image downloaded".
-3. Find the new file name: open chrome://downloads in the same tab and read the newest
-   Gemini_Generated_Image_*.png name. NEVER list or open the Downloads folder or any other file.
-4. device_stage_files with ONLY that one file (C:\Users\owner\Downloads\<name>). It lands in
-   /mnt/user-data/uploads/Downloads/<name>. Must be under 3.8 MB, else regenerate once.
+   names." Wait until the image shows (about 15-30 s).
+3. Save the image under a SET file name (do not use Gemini's download button and do not open
+   chrome://downloads). Name: Gemini_Generated_Image_pin_<YYYYMMDD>_<ASIN>.png
+   Run this JS in the Gemini tab (javascript_tool), with the real name in place of NAME:
+   `const img=[...document.querySelectorAll('img')].filter(i=>i.alt.includes('AI generated')).pop();const b=await fetch(img.src).then(r=>r.blob()).catch(async()=>{const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext('2d').drawImage(img,0,0);return await new Promise(r=>c.toBlob(r,'image/png'))});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='NAME';a.textContent='SAVE PIN IMAGE';a.style.cssText='position:fixed;left:10px;top:200px;width:200px;height:60px;z-index:2147483647;background:#fff;color:#000;display:flex;align-items:center;justify-content:center';document.documentElement.appendChild(a);b.size`
+   Then take a screenshot and click the "SAVE PIN IMAGE" box ONCE with the computer tool (use a real
+   click; a download started only by script is not confirmed to work).
+4. Wait about 30 s, then device_stage_files with ONLY that one file (C:\Users\owner\Downloads\NAME).
+   If it says the file does not exist, wait about 60 s more and try the same name one more time.
+   If it is still missing, stop and report. NEVER list or open the Downloads folder or any other file.
+   It lands in /mnt/user-data/uploads/Downloads/NAME. Must be under 3.8 MB, else regenerate once.
 5. Open https://app.metricool.com/planner/calendar?blogId=8533982&userId=6744656 in the tab. Click
    "Create post" (top right). Click the image icon at the bottom left of the text box, then run this
    JS once (javascript_tool) so the file picker does not open:
