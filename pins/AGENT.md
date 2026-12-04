@@ -71,6 +71,10 @@ Rotate boards so no board gets 2 pins in a row.
 ## Gemini pipeline (PRIMARY image source, verified working 2026-12-03)
 Runs only on the owner's laptop through Claude in Chrome (Chrome profile admin.msglobal, Gemini
 signed in as "MS Global", Metricool signed in). Owner approved downloading the Gemini image files.
+0. Owner's browser choice (2026-12-04): for this task use the second Chrome browser, "Browser 2",
+   deviceId 236e807c-2b86-4be9-a679-f47add13543b. If several are connected, call select_browser with
+   this deviceId; do not ask again. If this deviceId is not in the list, do not choose another one:
+   use the fallback or stop and report.
 1. Check `list_connected_browsers`. If no browser is connected, or Gemini/Metricool asks for a login,
    a captcha or says the image limit is reached, use the Canva pipeline instead (fallback).
 2. Open a NEW Chrome tab (tabs_context_mcp with createIfEmpty, then navigate). Go to
