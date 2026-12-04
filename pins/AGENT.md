@@ -48,10 +48,12 @@ Rotate boards so no board gets 2 pins in a row.
    report it. Never use Amazon's images or any image you did not generate.
 6. Pin text (Metricool createScheduledPost, network pinterest):
    - pinTitle: <= 100 chars, plain words matching the image headline + product type.
-   - text: 2 short factual sentences, then "Image is an AI-generated illustration for
-     inspiration; the product's color and look may differ, so check the product page.", then
-     "Affiliate link: As an Amazon Associate I earn from qualifying purchases." then 3-4
-     hashtags. Description must match what the link page sells.
+   - text: starts with "#ad " (required on every affiliate pin; never move it to the end or
+     among the hashtags), then 2 short factual sentences, then "Image is an AI-generated
+     illustration for inspiration; the product's color and look may differ, so check the
+     product page.", then 3-4 hashtags. Description must match what the link page sells.
+     Do not add the long Amazon Associate sentence to pins (owner's choice 2026-12-04); it
+     stays in the profile bio.
    - pinLink: the direct affiliate link above. shortener false. pinNewFormat false.
    - pinterestData.isAiGenerated true. Add mediaAltText describing the image.
    - draft true in MODE approve, draft false in MODE auto.
@@ -65,7 +67,9 @@ Rotate boards so no board gets 2 pins in a row.
 - Never buy through the links or ask anyone to. Never share the link in spammy ways.
 - Pinterest: affiliate links in moderation, honest descriptions that match the destination,
   AI images labelled. Amazon: no Amazon logos/marks, no third-party seller logos, no
-  downloaded or re-hosted Amazon images, always include the Associate disclosure.
+  downloaded or re-hosted Amazon images. Disclosure is never dropped: every affiliate pin
+  starts with "#ad", and the profile bio keeps "As an Amazon Associate I earn from qualifying
+  purchases."
 - If a tool fails twice, stop and report. Do not retry endlessly or work around blocks.
 
 ## Gemini pipeline (PRIMARY image source, verified working 2026-12-03)
