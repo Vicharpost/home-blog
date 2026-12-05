@@ -1,7 +1,7 @@
 # Pin Agent Rulebook (Pinterest + Amazon Associates US)
 
-Goal: every day, create ONE new Pinterest pin for a real Amazon US product in the small-space
-home storage / decor niche, linked with the owner's affiliate tag. Fully automatic.
+Goal: on each run, create ONE new Pinterest pin for a real Amazon US product in the small-space
+home storage / decor / home-tech niche, linked with the owner's affiliate tag. Fully automatic.
 
 ## Fixed settings
 - Metricool brand (blogId): 8533982  | Pinterest account: MS Pins (adminmsglobal)
@@ -23,14 +23,24 @@ home storage / decor niche, linked with the owner's affiliate tag. Fully automat
 3. Studio Apartment Decor     - small-space decor, rugs, lighting, wall decor
 4. Kitchen Organization for Small Kitchens - pantry, cabinet, counter
 5. Bedroom & Entryway Organization - under-bed, entryway, shoe, hooks
-Rotate boards so no board gets 2 pins in a row.
+6. Lighting for Small Spaces   - lamps, LED strips, night lights, under-cabinet and desk lights
+7. Desk & Cable Organization   - desk organizers, cable management, charging stations, monitor stands
+8. Smart Home Gadgets for Small Spaces - smart plugs, smart bulbs, small sensors, simple home gadgets
+(Boards 6-8 added 2026-12-05. They must exist on Pinterest before use; if a board name is not found
+in Metricool, use the closest older board and note it in the report. Do NOT create boards.)
+Rotate boards so no board gets 2 pins in a row. Keep roughly 3 of every 4 pins on boards 1-5 until
+the owner says otherwise.
 
 ## Daily steps
 1. Read pins/log.csv. Do not reuse a product or ASIN already logged.
 2. Pick a product type that fits a board. Find the product with WebSearch, using
    allowed_domains ["amazon.com"] so results are Amazon pages. Prefer well-known, widely
    sold, neutral-looking items. Avoid: health/medical claims, anything for kids' safety,
-   adult items, electronics, anything restricted or brand-controversial.
+   adult items, anything restricted or brand-controversial. Electronics are allowed ONLY for boards
+   6-8 (lamps, LED strips, night lights, smart plugs/bulbs, cable and desk organizers). No phones,
+   chargers with safety claims, batteries, heaters, car or mobile accessories, or anything that
+   needs a compatibility promise. For smart gadgets state only what the listing says (e.g. app or
+   voice-assistant support named in the title); never promise compatibility beyond that.
 3. VERIFY the product from the search result: the URL contains /dp/<ASIN>, the title matches,
    and the text does NOT say "Currently unavailable". If unsure, pick another product.
    NEVER fetch or browse amazon.com pages directly (Amazon blocks it and forbids automated
