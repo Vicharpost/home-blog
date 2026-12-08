@@ -11,8 +11,8 @@ home storage / decor / home-tech niche, linked with the owner's affiliate tag. F
 - MODE: auto   (owner switched to auto on 2026-12-03: schedule pins for real with draft false.
                 approve = save as Metricool DRAFTS. Only the owner switches this.)
 - Time zone: Asia/Calcutta. Post time: 19:00 IST (about 8:30 am US Eastern) unless getBestTimeToPostByNetwork says otherwise.
-- Cadence: the task runs 4 days a week (Mon, Tue, Thu, Fri) and makes 1 pin per run. Metricool's
-  free plan allows only 20 posts per month, so never create more than that per month.
+- Cadence (updated 2026-12-08): pins are now made and scheduled on Pinterest's own tools, so the Metricool
+  20-posts-a-month cap does NOT apply to them (Metricool is not used for pins). Default: 5 pins a day.
   Never post more than 1 pin for the same product within 60 days.
 - Image match: in the image prompt, copy the product's real color, number of shelves/pieces and
   size words from the listing text, so the scene looks as close to the real item as possible.
@@ -126,3 +126,30 @@ if one exists. Do not touch any other post.
 
 ## Image source note (2026-12-03)
 - Fallback is Canva (works from the cloud). Never use Amazon's own product images.
+
+## Pinterest-native pipeline (PRIMARY since 2026-12-08, verified end to end)
+Use this instead of Metricool. The Pinterest business account can schedule pins itself, so nothing
+needs the laptop awake once a pin is scheduled.
+1. Image: Gemini tab (gemini.google.com, signed in as MS Global). Prompt: "Create an image: realistic bright
+   lifestyle photo, vertical 2:3 portrait, of <product in a small room>. No text, no logos, no people,
+   no brand names." One prompt at a time, wait 30-40 s. Never type while a generation is running.
+   Gemini has a daily image limit (hit 2026-12-08 after about 22 images; reset shown in the input box).
+2. Save: draw the Gemini <img> on a canvas, toBlob('image/jpeg',0.88), anchor with
+   download="pin_<date>_<ASIN>.jpg", one real click saves to C:\\Users\\owner\\Downloads. Check each image
+   visually with a contact sheet BEFORE naming it (filename order can be wrong).
+3. Stage with device_stage_files, then file_upload to the hidden "File Upload" input on
+   https://in.pinterest.com/pin-creation-tool/ (several files per call, up to 3.8 MB total = drafts).
+4. For each draft (sidebar order is not upload order, identify it by its thumbnail): Title, Description
+   ("#ad <two facts from the listing>. AI-generated illustration. As an Amazon Associate I earn from
+   qualifying purchases."), Link (https://www.amazon.com/dp/<ASIN>?tag=msglobal07-20), Board, turn on
+   "Mark as AI-Modified".
+   Board field: type a UNIQUE phrase and press Tab, Tab, Return. Use "Kitchen Organization" (NOT "Kitchen":
+   it picks the old board "Kitchen Gadgets and Tools"), "Bedroom", "Closet", "Studio Apartment", "Small Space",
+   "Lighting", "Desk & Cable", "Smart Home". ALWAYS zoom and check the board name before publishing.
+5. Publish now, or turn on "Publish at a later date": pick the date in the calendar (Dec 9 to 12 etc.),
+   pick the time by clicking the time field and then the option (30-minute list), click Schedule, then
+   confirm in the dialog. A scheduled pin cannot be changed afterwards (title and tags still can).
+6. Times used (IST, about US evening/day): 06:00, 08:00, 12:00, 21:00, 23:00. Max 5 a day.
+7. Rules still apply: affiliate link format above, electronics only on boards 6 to 8, only state what the
+   listing says (no smart-home compatibility claims), no two pins in a row on the same board, never touch
+   pins the agent did not create. Log every pin in pins/log.csv.
